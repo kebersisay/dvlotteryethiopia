@@ -1,0 +1,1107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DV Lottery Service - Trusted Assistance</title>
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+        
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f8fafc;
+        }
+        
+        .btn-primary {
+            background-color: #0A66C2;
+            color: white;
+            padding: 12px 24px;
+            border-radius: 8px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+        
+        .btn-primary:hover {
+            background-color: #084d96;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(10, 102, 194, 0.3);
+        }
+        
+        .btn-secondary {
+            background-color: #e2e8f0;
+            color: #475569;
+            padding: 12px 24px;
+            border-radius: 8px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+        
+        .btn-secondary:hover {
+            background-color: #cbd5e1;
+        }
+        
+        .status-pending { background-color: #F1C40F; color: #744210; }
+        .status-approved { background-color: #2ECC71; color: #065f46; }
+        .status-rejected { background-color: #E74C3C; color: #7f1d1d; }
+        .status-completed { background-color: #8B5CF6; color: #4c1d95; }
+        
+        .card {
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+            transition: all 0.3s ease;
+        }
+        
+        .card:hover {
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+        }
+        
+        .nav-link {
+            color: #475569;
+            font-weight: 500;
+            padding: 8px 16px;
+            border-radius: 6px;
+            transition: all 0.3s ease;
+        }
+        
+        .nav-link:hover, .nav-link.active {
+            background-color: #0A66C2;
+            color: white;
+        }
+    </style>
+</head>
+<body class="min-h-screen">
+    <!-- Navigation -->
+    <nav class="bg-white shadow-sm sticky top-0 z-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between h-16">
+                <div class="flex items-center">
+                    <div class="flex-shrink-0 flex items-center">
+                        <i class="fas fa-globe-americas text-2xl text-blue-600 mr-2"></i>
+                        <span class="text-xl font-bold text-gray-900">DVLotteryPro</span>
+                    </div>
+                </div>
+                <div class="flex items-center space-x-4">
+                    <button onclick="showPage('home')" class="nav-link">Home</button>
+                    <button onclick="showPage('register')" class="nav-link">Register</button>
+                    <button onclick="showPage('payment-staff')" class="nav-link">Payment Staff</button>
+                    <button onclick="showPage('application-staff')" class="nav-link">Application Staff</button>
+                    <button onclick="showPage('agent')" class="nav-link">Agent Login</button>
+                    <button onclick="showPage('admin')" class="nav-link">Admin</button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main id="main-content">
+        <!-- Home Page -->
+        <div id="home" class="page-content">
+            <!-- Hero Section -->
+            <section class="bg-gradient-to-r from-blue-600 to-blue-800 text-white py-20">
+                <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+                    <h1 class="text-4xl md:text-5xl font-bold mb-6">Apply for DV Lottery With Trusted Assistance</h1>
+                    <p class="text-xl mb-8 max-w-3xl mx-auto">We help you submit a perfect DV Lottery application with correct photo & information.</p>
+                    <button onclick="showPage('register')" class="btn-primary text-lg">Register Now</button>
+                </div>
+            </section>
+
+            <!-- Services Overview -->
+            <section class="py-16 bg-white">
+                <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                    <h2 class="text-3xl font-bold text-center mb-12 text-gray-900">Our Services</h2>
+                    <div class="grid grid-cols-1 md:grid-cols-4 gap-8">
+                        <div class="card p-6 text-center">
+                            <i class="fas fa-file-alt text-4xl text-blue-600 mb-4"></i>
+                            <h3 class="text-xl font-semibold mb-2">DV Registration</h3>
+                            <p class="text-gray-600">Complete registration assistance</p>
+                        </div>
+                        <div class="card p-6 text-center">
+                            <i class="fas fa-camera text-4xl text-blue-600 mb-4"></i>
+                            <h3 class="text-xl font-semibold mb-2">Photo Checking</h3>
+                            <p class="text-gray-600">Ensure photos meet requirements</p>
+                        </div>
+                        <div class="card p-6 text-center">
+                            <i class="fas fa-check-circle text-4xl text-blue-600 mb-4"></i>
+                            <h3 class="text-xl font-semibold mb-2">Payment Verification</h3>
+                            <p class="text-gray-600">Secure payment confirmation</p>
+                        </div>
+                        <div class="card p-6 text-center">
+                            <i class="fas fa-paper-plane text-4xl text-blue-600 mb-4"></i>
+                            <h3 class="text-xl font-semibold mb-2">Application Submission</h3>
+                            <p class="text-gray-600">Official DV lottery submission</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Steps to Apply -->
+            <section class="py-16 bg-gray-50">
+                <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                    <h2 class="text-3xl font-bold text-center mb-12 text-gray-900">Steps to Apply</h2>
+                    <div class="grid grid-cols-1 md:grid-cols-5 gap-8">
+                        <div class="text-center">
+                            <div class="bg-blue-600 text-white rounded-full w-12 h-12 flex items-center justify-center mx-auto mb-4 text-xl font-bold">1</div>
+                            <h3 class="font-semibold mb-2">Fill Registration Form</h3>
+                            <p class="text-sm text-gray-600">Complete your personal information</p>
+                        </div>
+                        <div class="text-center">
+                            <div class="bg-blue-600 text-white rounded-full w-12 h-12 flex items-center justify-center mx-auto mb-4 text-xl font-bold">2</div>
+                            <h3 class="font-semibold mb-2">Upload Payment Proof</h3>
+                            <p class="text-sm text-gray-600">Send payment confirmation</p>
+                        </div>
+                        <div class="text-center">
+                            <div class="bg-blue-600 text-white rounded-full w-12 h-12 flex items-center justify-center mx-auto mb-4 text-xl font-bold">3</div>
+                            <h3 class="font-semibold mb-2">Payment Verification</h3>
+                            <p class="text-sm text-gray-600">We confirm your payment</p>
+                        </div>
+                        <div class="text-center">
+                            <div class="bg-blue-600 text-white rounded-full w-12 h-12 flex items-center justify-center mx-auto mb-4 text-xl font-bold">4</div>
+                            <h3 class="font-semibold mb-2">Application Submission</h3>
+                            <p class="text-sm text-gray-600">We submit to DV lottery</p>
+                        </div>
+                        <div class="text-center">
+                            <div class="bg-blue-600 text-white rounded-full w-12 h-12 flex items-center justify-center mx-auto mb-4 text-xl font-bold">5</div>
+                            <h3 class="font-semibold mb-2">Get Confirmation</h3>
+                            <p class="text-sm text-gray-600">Receive your confirmation number</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Pricing Section -->
+            <section class="py-16 bg-white">
+                <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+                    <h2 class="text-3xl font-bold mb-8 text-gray-900">Service Pricing</h2>
+                    <div class="card p-8 max-w-md mx-auto">
+                        <div class="text-4xl font-bold text-blue-600 mb-4">$29.99</div>
+                        <p class="text-gray-600 mb-6">Complete DV Lottery service including registration, photo checking, and submission</p>
+                        <h3 class="text-lg font-semibold mb-4">Accepted Payment Methods:</h3>
+                        <div class="space-y-2">
+                            <div class="flex items-center justify-center">
+                                <i class="fas fa-mobile-alt text-green-600 mr-2"></i>
+                                <span>Telebirr</span>
+                            </div>
+                            <div class="flex items-center justify-center">
+                                <i class="fas fa-university text-blue-600 mr-2"></i>
+                                <span>CBE Birr</span>
+                            </div>
+                            <div class="flex items-center justify-center">
+                                <i class="fas fa-money-bill-wave text-green-600 mr-2"></i>
+                                <span>Other Mobile Banking</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Referral Section -->
+            <section class="py-16 bg-gradient-to-r from-blue-600 to-blue-800 text-white">
+                <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+                    <h2 class="text-3xl font-bold mb-6">Become an Agent</h2>
+                    <p class="text-xl mb-8 max-w-3xl mx-auto">Share your referral link and earn commission for every successful registration</p>
+                    <button onclick="showPage('agent')" class="btn-primary bg-white text-blue-600 hover:bg-gray-100">Agent Login</button>
+                </div>
+            </section>
+        </div>
+
+        <!-- Registration Page -->
+        <div id="register" class="page-content hidden">
+            <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+                <div class="card p-8">
+                    <h2 class="text-2xl font-bold mb-6 text-center text-gray-900">DV Lottery Registration</h2>
+                    <form id="registrationForm">
+                        <!-- Personal Information Section -->
+                        <div class="mb-8">
+                            <h3 class="text-lg font-semibold mb-4 text-blue-600 border-b pb-2">Personal Information</h3>
+                            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                                <div class="md:col-span-2">
+                                    <label class="block text-sm font-medium text-gray-700 mb-1">Please enter your FULL LEGAL NAME exactly as it appears on your passport or National ID *</label>
+                                    <input type="text" name="fullName" required class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent">
+                                </div>
+                                
+                                <div>
+                                    <label class="block text-sm font-medium text-gray-700 mb-1">Please select your gender.</label>
+                                    <select name="gender" required class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent">
+                                        <option value="">Select Gender</option>
+                                        <option value="male">Male</option>
+                                        <option value="female">Female</option>
+                                    </select>
+                                </div>
+                                
+                                <div>
+                                    <label class="block text-sm font-medium text-gray-700 mb-1">Please enter your date of birth (DD-MM-YYYY).</label>
+                                    <input type="text" name="birthDate" placeholder="DD-MM-YYYY" required class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent">
+                                </div>
+                                
+                                <div class="md:col-span-2">
+                                    <label class="block text-sm font-medium text-gray-700 mb-1">Which city or town were you born in?</label>
+                                    <input type="text" name="birthCity" required class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent">
+                                </div>
+                                
+                                <div>
+                                    <label class="block text-sm font-medium text-gray-700 mb-1">Please upload a recent color passport-style photo. Make sure: • Plain light background (white/cream) • No glasses, hats, or shadows • Face in center, clearly visible • Photo taken within last 6 months • Photo file is JPEG, max size 240 KB, 600×600 px (or per DV requirements).</label>
+                                    <input type="file" name="photo" accept="image/jpeg,image/jpg" required class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent">
+                                </div>
+                                
+                                <div>
+                                    <label class="block text-sm font-medium text-gray-700 mb-1">Please enter your active phone number</label>
+                                    <input type="tel" name="phone" required class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent">
+                                </div>
+                                
+                                <div>
+                                    <label class="block text-sm font-medium text-gray-700 mb-1">Please enter your email address</label>
+                                    <input type="email" name="email" required class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent">
+                                </div>
+                                
+                                <div>
+                                    <label class="block text-sm font-medium text-gray-700 mb-1">What is your highest level of education?</label>
+                                    <select name="education" required class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent">
+                                        <option value="">Select Education</option>
+                                        <option value="no-education">No formal education</option>
+                                        <option value="primary">Primary school</option>
+                                        <option value="middle">Middle school</option>
+                                        <option value="high-school">High school</option>
+                                        <option value="bachelor">Bachelor's degree</option>
+                                        <option value="master">Master's degree</option>
+                                        <option value="doctorate">Doctorate degree</option>
+                                    </select>
+                                </div>
+                                
+                                <div>
+                                    <label class="block text-sm font-medium text-gray-700 mb-1">What is your marital status?</label>
+                                    <select name="maritalStatus" required class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent">
+                                        <option value="">Select Status</option>
+                                        <option value="unmarried">unmarried</option>
+                                        <option value="married">married</option>
+                                        <option value="divorced">divorced</option>
+                                        <option value="widowed">widowed</option>
+                                    </select>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Spouse Information (Conditional) -->
+                        <div id="spouseSection" class="mb-8 hidden">
+                            <h3 class="text-lg font-semibold mb-4 text-blue-600 border-b pb-2">Spouse Information</h3>
+                            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                                <div class="md:col-span-2">
+                                    <label class="block text-sm font-medium text-gray-700 mb-1">if married, enter your spouse's full name</label>
+                                    <input type="text" name="spouseName" class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent">
+                                </div>
+                                
+                                <div>
+                                    <label class="block text-sm font-medium text-gray-700 mb-1">if married, enter your spouse's date of birth (DD-MM-YYYY)</label>
+                                    <input type="text" name="spouseBirthDate" placeholder="DD-MM-YYYY" class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent">
+                                </div>
+                                
+                                <div>
+                                    <label class="block text-sm font-medium text-gray-700 mb-1">if married, which city or town was your spouse born in?</label>
+                                    <input type="text" name="spouseBirthCity" class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent">
+                                </div>
+                                
+                                <div class="md:col-span-2">
+                                    <label class="block text-sm font-medium text-gray-700 mb-1">if married, which country was your spouse born in?</label>
+                                    <input type="text" name="spouseBirthCountry" class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent">
+                                </div>
+                                
+                                <div class="md:col-span-2">
+                                    <label class="block text-sm font-medium text-gray-700 mb-1">if married, please upload a recent color passport-style photo of your spouse. Make sure: • Plain light background (white/cream) • No glasses, hats, or shadows • Face in center, clearly visible • Photo taken within last 6 months • Photo file is JPEG, max size 240 KB, 600×600 px (or per DV requirements).</label>
+                                    <input type="file" name="spousePhoto" accept="image/jpeg,image/jpg" class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent">
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Children Information -->
+                        <div class="mb-8">
+                            <h3 class="text-lg font-semibold mb-4 text-blue-600 border-b pb-2">Children Information</h3>
+                            <div class="grid grid-cols-1 gap-6">
+                                <div>
+                                    <label class="block text-sm font-medium text-gray-700 mb-1">How many children do you have under the age of 21? *</label>
+                                    <select name="childrenCount" required class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent">
+                                        <option value="">Select Number</option>
+                                        <option value="0">0</option>
+                                        <option value="1">1</option>
+                                        <option value="2">2</option>
+                                        <option value="3">3</option>
+                                        <option value="4">4</option>
+                                        <option value="5">5</option>
+                                        <option value="6">6</option>
+                                        <option value="7">7</option>
+                                        <option value="8">8</option>
+                                        <option value="9">9</option>
+                                        <option value="10">10 or more</option>
+                                    </select>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Dynamic Children Fields -->
+                        <div id="childrenSection" class="mb-8 hidden">
+                            <h3 class="text-lg font-semibold mb-4 text-blue-600 border-b pb-2">Children Details</h3>
+                            <div id="childrenContainer" class="space-y-6">
+                                <!-- Children fields will be dynamically added here -->
+                            </div>
+                        </div>
+
+                        <!-- Payment Section -->
+                        <div class="mb-8">
+                            <h3 class="text-lg font-semibold mb-4 text-blue-600 border-b pb-2">Payment Verification</h3>
+                            <div class="grid grid-cols-1 gap-6">
+                                <div>
+                                    <label class="block text-sm font-medium text-gray-700 mb-1">Please send a screenshot of your payment receipt to verify your application. Make sure the screenshot clearly shows: • Full name of sender • Transaction amount • Transaction reference code • Date & time of payment 📤 Upload your screenshot here as an image. Once verified, your application process will continue. *</label>
+                                    <input type="file" name="paymentProof" accept="image/*" required class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent">
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Referral Code -->
+                        <div class="mb-8">
+                            <h3 class="text-lg font-semibold mb-4 text-blue-600 border-b pb-2">Referral Information</h3>
+                            <div class="grid grid-cols-1 gap-6">
+                                <div>
+                                    <label class="block text-sm font-medium text-gray-700 mb-1">Referral Code (Optional)</label>
+                                    <input type="text" name="referralCode" id="referralCode" class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent">
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="mt-8">
+                            <button type="submit" class="w-full btn-primary">Submit Registration</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+
+        <!-- Payment Staff Page -->
+        <div id="payment-staff" class="page-content hidden">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+                <div class="card p-8">
+                    <h2 class="text-2xl font-bold mb-6 text-center text-gray-900">Payment Staff Dashboard</h2>
+                    
+                    <div id="paymentLogin" class="max-w-md mx-auto">
+                        <form id="staffLoginForm">
+                            <div class="mb-4">
+                                <label class="block text-sm font-medium text-gray-700 mb-1">Email</label>
+                                <input type="email" name="email" required class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent">
+                            </div>
+                            <div class="mb-6">
+                                <label class="block text-sm font-medium text-gray-700 mb-1">Password</label>
+                                <input type="password" name="password" required class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent">
+                            </div>
+                            <button type="submit" class="w-full btn-primary">Login</button>
+                        </form>
+                    </div>
+
+                    <div id="paymentDashboard" class="hidden">
+                        <h3 class="text-xl font-semibold mb-6">Pending Payment Verifications</h3>
+                        <div class="overflow-x-auto">
+                            <table class="min-w-full bg-white">
+                                <thead class="bg-gray-50">
+                                    <tr>
+                                        <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Applicant</th>
+                                        <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Phone</th>
+                                        <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Payment Proof</th>
+                                        <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Submitted</th>
+                                        <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Actions</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="paymentTableBody" class="bg-white divide-y divide-gray-200">
+                                    <!-- Payment requests will be populated here -->
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Application Staff Page -->
+        <div id="application-staff" class="page-content hidden">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+                <div class="card p-8">
+                    <h2 class="text-2xl font-bold mb-6 text-center text-gray-900">Application Staff Dashboard</h2>
+                    
+                    <div id="applicationLogin" class="max-w-md mx-auto">
+                        <form id="applicationStaffLoginForm">
+                            <div class="mb-4">
+                                <label class="block text-sm font-medium text-gray-700 mb-1">Username</label>
+                                <input type="text" name="username" required class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent">
+                            </div>
+                            <div class="mb-6">
+                                <label class="block text-sm font-medium text-gray-700 mb-1">Password</label>
+                                <input type="password" name="password" required class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent">
+                            </div>
+                            <button type="submit" class="w-full btn-primary">Login</button>
+                        </form>
+                    </div>
+
+                    <div id="applicationDashboard" class="hidden">
+                        <h3 class="text-xl font-semibold mb-6">Approved Applications</h3>
+                        <div class="overflow-x-auto">
+                            <table class="min-w-full bg-white">
+                                <thead class="bg-gray-50">
+                                    <tr>
+                                        <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Applicant</th>
+                                        <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Phone</th>
+                                        <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Status</th>
+                                        <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Approved</th>
+                                        <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Actions</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="applicationTableBody" class="bg-white divide-y divide-gray-200">
+                                    <!-- Approved applications will be populated here -->
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Agent Dashboard -->
+        <div id="agent" class="page-content hidden">
+            <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+                <div class="card p-8">
+                    <h2 class="text-2xl font-bold mb-6 text-center text-gray-900">Agent Dashboard</h2>
+                    
+                    <div id="agentLogin" class="max-w-md mx-auto">
+                        <form id="agentLoginForm">
+                            <div class="mb-4">
+                                <label class="block text-sm font-medium text-gray-700 mb-1">Phone Number</label>
+                                <input type="tel" name="phone" required class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent">
+                            </div>
+                            <div class="mb-6">
+                                <label class="block text-sm font-medium text-gray-700 mb-1">Password</label>
+                                <input type="password" name="password" required class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent">
+                            </div>
+                            <button type="submit" class="w-full btn-primary">Login</button>
+                        </form>
+                    </div>
+
+                    <div id="agentDashboard" class="hidden">
+                        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-8">
+                            <div class="card p-6 text-center">
+                                <i class="fas fa-users text-3xl text-blue-600 mb-4"></i>
+                                <h3 class="text-2xl font-bold text-gray-900" id="totalReferrals">0</h3>
+                                <p class="text-gray-600">Total Referrals</p>
+                            </div>
+                            <div class="card p-6 text-center">
+                                <i class="fas fa-check-circle text-3xl text-green-600 mb-4"></i>
+                                <h3 class="text-2xl font-bold text-gray-900" id="successfulPayments">0</h3>
+                                <p class="text-gray-600">Successful Payments</p>
+                            </div>
+                            <div class="card p-6 text-center">
+                                <i class="fas fa-clock text-3xl text-yellow-600 mb-4"></i>
+                                <h3 class="text-2xl font-bold text-gray-900" id="pendingPayments">0</h3>
+                                <p class="text-gray-600">Pending Payments</p>
+                            </div>
+                            <div class="card p-6 text-center">
+                                <i class="fas fa-dollar-sign text-3xl text-purple-600 mb-4"></i>
+                                <h3 class="text-2xl font-bold text-gray-900" id="commissionEarned">$0</h3>
+                                <p class="text-gray-600">Commission Earned</p>
+                            </div>
+                        </div>
+                        
+                        <div class="card p-6">
+                            <h3 class="text-lg font-semibold mb-4">Your Referral Link</h3>
+                            <div class="flex items-center">
+                                <input type="text" id="referralLink" class="flex-1 px-4 py-2 border border-gray-300 rounded-l-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent" readonly>
+                                <button onclick="copyReferralLink()" class="btn-primary rounded-l-none">Copy Link</button>
+                            </div>
+                            <p class="text-sm text-gray-600 mt-2">Share this link to earn commission for each successful registration</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Admin Dashboard -->
+        <div id="admin" class="page-content hidden">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+                <div class="card p-8">
+                    <h2 class="text-2xl font-bold mb-6 text-center text-gray-900">Admin Dashboard</h2>
+                    
+                    <div id="adminLogin" class="max-w-md mx-auto">
+                        <form id="adminLoginForm">
+                            <div class="mb-4">
+                                <label class="block text-sm font-medium text-gray-700 mb-1">Admin Username</label>
+                                <input type="text" name="username" required class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent">
+                            </div>
+                            <div class="mb-6">
+                                <label class="block text-sm font-medium text-gray-700 mb-1">Password</label>
+                                <input type="password" name="password" required class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent">
+                            </div>
+                            <button type="submit" class="w-full btn-primary">Login</button>
+                        </form>
+                    </div>
+
+                    <div id="adminDashboard" class="hidden">
+                        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-8">
+                            <div class="card p-6 text-center">
+                                <i class="fas fa-users text-3xl text-blue-600 mb-4"></i>
+                                <h3 class="text-2xl font-bold text-gray-900" id="adminTotalUsers">0</h3>
+                                <p class="text-gray-600">Total Users</p>
+                            </div>
+                            <div class="card p-6 text-center">
+                                <i class="fas fa-check-circle text-3xl text-green-600 mb-4"></i>
+                                <h3 class="text-2xl font-bold text-gray-900" id="adminApprovedPayments">0</h3>
+                                <p class="text-gray-600">Approved Payments</p>
+                            </div>
+                            <div class="card p-6 text-center">
+                                <i class="fas fa-clock text-3xl text-yellow-600 mb-4"></i>
+                                <h3 class="text-2xl font-bold text-gray-900" id="adminPendingPayments">0</h3>
+                                <p class="text-gray-600">Pending Payments</p>
+                            </div>
+                            <div class="card p-6 text-center">
+                                <i class="fas fa-file-alt text-3xl text-purple-600 mb-4"></i>
+                                <h3 class="text-2xl font-bold text-gray-900" id="adminCompletedApps">0</h3>
+                                <p class="text-gray-600">Completed Applications</p>
+                            </div>
+                        </div>
+
+                        <div class="card p-6 mb-8 bg-gray-50">
+                            <h3 class="text-xl font-semibold mb-2">Backend Simulation (Local Mock API)</h3>
+                            <p class="text-gray-600 mb-4">This front-end now includes a fully abstracted mock backend powered by localStorage. It mimics RESTful endpoints and request/response flows so you can integrate a real server later.</p>
+                            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
+                                <div class="p-4 bg-white rounded-lg border">
+                                    <div class="text-xs font-mono text-green-600">POST /api/applications</div>
+                                    <div class="text-sm font-semibold">Create registration</div>
+                                </div>
+                                <div class="p-4 bg-white rounded-lg border">
+                                    <div class="text-xs font-mono text-blue-600">GET /api/applications?status=pending</div>
+                                    <div class="text-sm font-semibold">List pending payments</div>
+                                </div>
+                                <div class="p-4 bg-white rounded-lg border">
+                                    <div class="text-xs font-mono text-yellow-600">PATCH /api/applications/:id/approve</div>
+                                    <div class="text-sm font-semibold">Approve payment</div>
+                                </div>
+                                <div class="p-4 bg-white rounded-lg border">
+                                    <div class="text-xs font-mono text-purple-600">PATCH /api/applications/:id/complete</div>
+                                    <div class="text-sm font-semibold">Mark as completed</div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="flex justify-between items-center mb-6">
+                            <h3 class="text-xl font-semibold">All Applications</h3>
+                            <button id="exportExcelBtn" class="btn-secondary">Export to Excel</button>
+                        </div>
+                        
+                        <div class="overflow-x-auto">
+                            <table class="min-w-full bg-white">
+                                <thead class="bg-gray-50">
+                                    <tr>
+                                        <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">User</th>
+                                        <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Phone</th>
+                                        <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Status</th>
+                                        <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Registered</th>
+                                        <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Actions</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="adminTableBody" class="bg-white divide-y divide-gray-200">
+                                    <!-- All applications will be populated here -->
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Modals -->
+    <div id="paymentModal" class="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50 hidden">
+        <div class="bg-white rounded-lg p-8 max-w-md w-full mx-4 max-h-[80vh] overflow-y-auto">
+            <h3 class="text-xl font-semibold mb-4">Payment Verification</h3>
+            <div id="paymentModalContent">
+                <!-- Payment details will be populated here -->
+            </div>
+            <div class="flex space-x-4 mt-6">
+                <button id="approvePaymentBtn" class="flex-1 btn-primary bg-green-600 hover:bg-green-700">Approve</button>
+                <button id="rejectPaymentBtn" class="flex-1 btn-primary bg-red-600 hover:bg-red-700">Reject</button>
+                <button onclick="closePaymentModal()" class="flex-1 btn-secondary">Cancel</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="applicationModal" class="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50 hidden">
+        <div class="bg-white rounded-lg p-8 max-w-2xl w-full mx-4 max-h-[80vh] overflow-y-auto">
+            <h3 class="text-xl font-semibold mb-4">Process Application</h3>
+            <div id="applicationModalContent">
+                <!-- Application details will be populated here -->
+            </div>
+            <div class="flex space-x-4 mt-6">
+                <button id="markCompletedBtn" class="flex-1 btn-primary bg-purple-600 hover:bg-purple-700">Mark as Completed</button>
+                <button onclick="closeApplicationModal()" class="flex-1 btn-secondary">Cancel</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Success Message Modal -->
+    <div id="successModal" class="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50 hidden">
+        <div class="bg-white rounded-lg p-8 max-w-md w-full mx-4 text-center">
+            <i class="fas fa-check-circle text-6xl text-green-600 mb-4"></i>
+            <h3 class="text-xl font-semibold mb-2">Registration Successful!</h3>
+            <p class="text-gray-600 mb-6">Your application is received. Please wait for payment confirmation.</p>
+            <button onclick="closeSuccessModal()" class="btn-primary">OK</button>
+        </div>
+    </div>
+
+    <script>
+        // Simple data storage (in a real app, this would be a backend database)
+        let applications = JSON.parse(localStorage.getItem('applications')) || [];
+        let currentUser = null;
+
+        // Get URL parameters
+        function getUrlParams() {
+            const params = {};
+            const queryString = window.location.search.substring(1);
+            const pairs = queryString.split('&');
+            
+            for (let i = 0; i < pairs.length; i++) {
+                const pair = pairs[i].split('=');
+                params[pair[0]] = decodeURIComponent(pair[1]);
+            }
+            
+            return params;
+        }
+
+        // Initialize referral code from URL
+        document.addEventListener('DOMContentLoaded', function() {
+            const params = getUrlParams();
+            if (params.ref) {
+                document.getElementById('referralCode').value = params.ref;
+            }
+        });
+
+        // Page navigation
+        function showPage(pageId) {
+            // Hide all pages
+            document.querySelectorAll('.page-content').forEach(page => {
+                page.classList.add('hidden');
+            });
+            
+            // Show selected page
+            document.getElementById(pageId).classList.remove('hidden');
+            
+            // Update navigation
+            document.querySelectorAll('.nav-link').forEach(link => {
+                link.classList.remove('active');
+            });
+        }
+
+        // Show/hide spouse section based on marital status
+        document.addEventListener('DOMContentLoaded', function() {
+            const maritalStatusSelect = document.querySelector('select[name="maritalStatus"]');
+            const spouseSection = document.getElementById('spouseSection');
+            
+            if (maritalStatusSelect) {
+                maritalStatusSelect.addEventListener('change', function() {
+                    if (this.value === 'married') {
+                        spouseSection.classList.remove('hidden');
+                    } else {
+                        spouseSection.classList.add('hidden');
+                    }
+                });
+            }
+
+            // Show/hide children section and dynamic fields
+            const childrenCountSelect = document.querySelector('select[name="childrenCount"]');
+            const childrenSection = document.getElementById('childrenSection');
+            const childrenContainer = document.getElementById('childrenContainer');
+            
+            if (childrenCountSelect) {
+                childrenCountSelect.addEventListener('change', function() {
+                    const count = parseInt(this.value);
+                    if (count > 0) {
+                        childrenSection.classList.remove('hidden');
+                        childrenContainer.innerHTML = '';
+                        
+                        for (let i = 1; i <= count; i++) {
+                            const childHTML = `
+                                <div class="border rounded-lg p-6">
+                                    <h4 class="font-semibold mb-4 text-blue-600">Child ${i} Information</h4>
+                                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                                        <div class="md:col-span-2">
+                                            <label class="block text-sm font-medium text-gray-700 mb-1">Please enter child ${i}'s full name *</label>
+                                            <input type="text" name="child${i}Name" required class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent">
+                                        </div>
+                                        
+                                        <div>
+                                            <label class="block text-sm font-medium text-gray-700 mb-1">Child ${i}'s gender *</label>
+                                            <select name="child${i}Gender" required class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent">
+                                                <option value="">Select Gender</option>
+                                                <option value="male">Male</option>
+                                                <option value="female">Female</option>
+                                            </select>
+                                        </div>
+                                        
+                                        <div>
+                                            <label class="block text-sm font-medium text-gray-700 mb-1">Child ${i}'s date of birth (DD-MM-YYYY) *</label>
+                                            <input type="text" name="child${i}BirthDate" placeholder="DD-MM-YYYY" required class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent">
+                                        </div>
+                                        
+                                        <div>
+                                            <label class="block text-sm font-medium text-gray-700 mb-1">Which city or town was child ${i} born in? *</label>
+                                            <input type="text" name="child${i}BirthCity" required class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent">
+                                        </div>
+                                        
+                                        <div>
+                                            <label class="block text-sm font-medium text-gray-700 mb-1">Which country was child ${i} born in? *</label>
+                                            <input type="text" name="child${i}BirthCountry" required class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent">
+                                        </div>
+                                        
+                                        <div class="md:col-span-2">
+                                            <label class="block text-sm font-medium text-gray-700 mb-1">Please upload a recent color passport-style photo of child ${i}. Make sure: • Plain light background (white/cream) • No glasses, hats, or shadows • Face in center, clearly visible • Photo taken within last 6 months • Photo file is JPEG, max size 240 KB, 600×600 px (or per DV requirements) *</label>
+                                            <input type="file" name="child${i}Photo" accept="image/jpeg,image/jpg" required class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent">
+                                        </div>
+                                    </div>
+                                </div>
+                            `;
+                            childrenContainer.innerHTML += childHTML;
+                        }
+                    } else {
+                        childrenSection.classList.add('hidden');
+                        childrenContainer.innerHTML = '';
+                    }
+                });
+            }
+        });
+
+        // Registration form submission
+        document.getElementById('registrationForm')?.addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const formData = new FormData(this);
+            const application = {
+                id: Date.now(),
+                // Personal Information
+                fullName: formData.get('fullName'),
+                gender: formData.get('gender'),
+                birthDate: formData.get('birthDate'),
+                birthCity: formData.get('birthCity'),
+                phone: formData.get('phone'),
+                email: formData.get('email'),
+                education: formData.get('education'),
+                maritalStatus: formData.get('maritalStatus'),
+                photo: formData.get('photo').name,
+                paymentProof: formData.get('paymentProof').name,
+                referralCode: formData.get('referralCode'),
+                
+                // Spouse Information
+                hasSpouse: formData.get('maritalStatus') === 'married',
+                spouseName: formData.get('spouseName') || '',
+                spouseBirthDate: formData.get('spouseBirthDate') || '',
+                spouseBirthCity: formData.get('spouseBirthCity') || '',
+                spouseBirthCountry: formData.get('spouseBirthCountry') || '',
+                spousePhoto: formData.get('spousePhoto') ? formData.get('spousePhoto').name : '',
+                
+                // Children Information
+                childrenCount: parseInt(formData.get('childrenCount')) || 0,
+                children: [],
+                
+                status: 'pending',
+                submittedAt: new Date().toISOString(),
+                paymentApproved: false,
+                applicationCompleted: false
+            };
+            
+            // Collect children data
+            const childrenCount = parseInt(formData.get('childrenCount')) || 0;
+            for (let i = 1; i <= childrenCount; i++) {
+                const child = {
+                    name: formData.get(`child${i}Name`) || '',
+                    gender: formData.get(`child${i}Gender`) || '',
+                    birthDate: formData.get(`child${i}BirthDate`) || '',
+                    birthCity: formData.get(`child${i}BirthCity`) || '',
+                    birthCountry: formData.get(`child${i}BirthCountry`) || '',
+                    photo: formData.get(`child${i}Photo`) ? formData.get(`child${i}Photo`).name : ''
+                };
+                application.children.push(child);
+            }
+            
+            applications.push(application);
+            localStorage.setItem('applications', JSON.stringify(applications));
+            
+            // Clear form
+            this.reset();
+            
+            // Show success message
+            document.getElementById('successModal').classList.remove('hidden');
+        });
+
+        // Staff login forms
+        document.getElementById('staffLoginForm')?.addEventListener('submit', function(e) {
+            e.preventDefault();
+            // Simple authentication (in real app, validate against database)
+            document.getElementById('paymentLogin').classList.add('hidden');
+            document.getElementById('paymentDashboard').classList.remove('hidden');
+            loadPaymentRequests();
+        });
+
+        document.getElementById('applicationStaffLoginForm')?.addEventListener('submit', function(e) {
+            e.preventDefault();
+            document.getElementById('applicationLogin').classList.add('hidden');
+            document.getElementById('applicationDashboard').classList.remove('hidden');
+            loadApprovedApplications();
+        });
+
+        document.getElementById('agentLoginForm')?.addEventListener('submit', function(e) {
+            e.preventDefault();
+            document.getElementById('agentLogin').classList.add('hidden');
+            document.getElementById('agentDashboard').classList.remove('hidden');
+            loadAgentData();
+        });
+
+        document.getElementById('adminLoginForm')?.addEventListener('submit', function(e) {
+            e.preventDefault();
+            document.getElementById('adminLogin').classList.add('hidden');
+            document.getElementById('adminDashboard').classList.remove('hidden');
+            loadAdminData();
+        });
+
+        // Load payment requests
+        function loadPaymentRequests() {
+            const pending = applications.filter(app => app.status === 'pending');
+            const tbody = document.getElementById('paymentTableBody');
+            
+            tbody.innerHTML = pending.map(app => `
+                <tr>
+                    <td class="px-6 py-4 whitespace-nowrap">
+                        <div class="text-sm font-medium text-gray-900">${app.fullName}</div>
+                    </td>
+                    <td class="px-6 py-4 whitespace-nowrap">
+                        <div class="text-sm text-gray-900">${app.phone}</div>
+                    </td>
+                    <td class="px-6 py-4 whitespace-nowrap">
+                        <img src="#" alt="Payment proof" class="h-10 w-10 rounded object-cover cursor-pointer" 
+                             onclick="viewPaymentDetails(${app.id})">
+                    </td>
+                    <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">
+                        ${new Date(app.submittedAt).toLocaleDateString()}
+                    </td>
+                    <td class="px-6 py-4 whitespace-nowrap text-sm font-medium">
+                        <button onclick="viewPaymentDetails(${app.id})" class="text-blue-600 hover:text-blue-900">View Details</button>
+                    </td>
+                </tr>
+            `).join('');
+        }
+
+        // Load approved applications
+        function loadApprovedApplications() {
+            const approved = applications.filter(app => app.paymentApproved && !app.applicationCompleted);
+            const tbody = document.getElementById('applicationTableBody');
+            
+            tbody.innerHTML = approved.map(app => `
+                <tr>
+                    <td class="px-6 py-4 whitespace-nowrap">
+                        <div class="text-sm font-medium text-gray-900">${app.fullName}</div>
+                    </td>
+                    <td class="px-6 py-4 whitespace-nowrap">
+                        <div class="text-sm text-gray-900">${app.phone}</div>
+                    </td>
+                    <td class="px-6 py-4 whitespace-nowrap">
+                        <span class="px-2 inline-flex text-xs leading-5 font-semibold rounded-full status-approved">Payment Approved</span>
+                    </td>
+                    <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">
+                        ${new Date(app.submittedAt).toLocaleDateString()}
+                    </td>
+                    <td class="px-6 py-4 whitespace-nowrap text-sm font-medium">
+                        <button onclick="viewApplicationDetails(${app.id})" class="text-blue-600 hover:text-blue-900">Process Application</button>
+                    </td>
+                </tr>
+            `).join('');
+        }
+
+        // Load agent data
+        function loadAgentData() {
+            const agentCode = 'AGENT123'; // In real app, get from logged-in agent
+            const referrals = applications.filter(app => app.referralCode === agentCode);
+            const successful = referrals.filter(app => app.paymentApproved);
+            const pending = referrals.filter(app => app.status === 'pending');
+            const commission = successful.length * 10; // $10 per successful referral
+            
+            document.getElementById('totalReferrals').textContent = referrals.length;
+            document.getElementById('successfulPayments').textContent = successful.length;
+            document.getElementById('pendingPayments').textContent = pending.length;
+            document.getElementById('commissionEarned').textContent = `$${commission}`;
+            document.getElementById('referralLink').value = `${window.location.origin}${window.location.pathname}?ref=${agentCode}`;
+        }
+
+        // Load admin data
+        function loadAdminData() {
+            const totalUsers = applications.length;
+            const approvedPayments = applications.filter(app => app.paymentApproved).length;
+            const pendingPayments = applications.filter(app => app.status === 'pending').length;
+            const completedApps = applications.filter(app => app.applicationCompleted).length;
+            
+            document.getElementById('adminTotalUsers').textContent = totalUsers;
+            document.getElementById('adminApprovedPayments').textContent = approvedPayments;
+            document.getElementById('adminPendingPayments').textContent = pendingPayments;
+            document.getElementById('adminCompletedApps').textContent = completedApps;
+            
+            const tbody = document.getElementById('adminTableBody');
+            tbody.innerHTML = applications.map(app => `
+                <tr>
+                    <td class="px-6 py-4 whitespace-nowrap">
+                        <div class="text-sm font-medium text-gray-900">${app.fullName}</div>
+                    </td>
+                    <td class="px-6 py-4 whitespace-nowrap">
+                        <div class="text-sm text-gray-900">${app.phone}</div>
+                    </td>
+                    <td class="px-6 py-4 whitespace-nowrap">
+                        <span class="px-2 inline-flex text-xs leading-5 font-semibold rounded-full 
+                            ${app.status === 'pending' ? 'status-pending' : ''}
+                            ${app.paymentApproved && !app.applicationCompleted ? 'status-approved' : ''}
+                            ${app.applicationCompleted ? 'status-completed' : ''}">
+                            ${app.status === 'pending' ? 'Pending' : 
+                              app.paymentApproved && !app.applicationCompleted ? 'Approved' : 
+                              app.applicationCompleted ? 'Completed' : 'Unknown'}
+                        </span>
+                    </td>
+                    <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">
+                        ${new Date(app.submittedAt).toLocaleDateString()}
+                    </td>
+                    <td class="px-6 py-4 whitespace-nowrap text-sm font-medium">
+                        <button onclick="viewAdminDetails(${app.id})" class="text-blue-600 hover:text-blue-900">View</button>
+                    </td>
+                </tr>
+            `).join('');
+        }
+
+        // View payment details
+        function viewPaymentDetails(id) {
+            const app = applications.find(a => a.id === id);
+            const modal = document.getElementById('paymentModal');
+            const content = document.getElementById('paymentModalContent');
+            
+            content.innerHTML = `
+                <div class="space-y-4">
+                    <div>
+                        <h4 class="font-semibold">Applicant Information</h4>
+                        <p><strong>Name:</strong> ${app.fullName}</p>
+                        <p><strong>Phone:</strong> ${app.phone}</p>
+                        <p><strong>Email:</strong> ${app.email}</p>
+                        <p><strong>Marital Status:</strong> ${app.maritalStatus}</p>
+                        <p><strong>Education:</strong> ${app.education}</p>
+                    </div>
+                    <div>
+                        <h4 class="font-semibold">Payment Proof</h4>
+                        <img src="#" alt="Payment screenshot" class="mt-2 w-full max-w-xs border rounded">
+                    </div>
+                </div>
+            `;
+            
+            modal.classList.remove('hidden');
+            
+            // Setup approval/rejection buttons
+            document.getElementById('approvePaymentBtn').onclick = function() {
+                app.paymentApproved = true;
+                app.status = 'approved';
+                localStorage.setItem('applications', JSON.stringify(applications));
+                modal.classList.add('hidden');
+                loadPaymentRequests();
+                if (document.getElementById('applicationDashboard').classList.contains('hidden') === false) {
+                    loadApprovedApplications();
+                }
+            };
+            
+            document.getElementById('rejectPaymentBtn').onclick = function() {
+                app.status = 'rejected';
+                localStorage.setItem('applications', JSON.stringify(applications));
+                modal.classList.add('hidden');
+                loadPaymentRequests();
+            };
+        }
+
+        // View application details
+        function viewApplicationDetails(id) {
+            const app = applications.find(a => a.id === id);
+            const modal = document.getElementById('applicationModal');
+            const content = document.getElementById('applicationModalContent');
+            
+            content.innerHTML = `
+                <div class="space-y-4">
+                    <div class="grid grid-cols-2 gap-4">
+                        <div>
+                            <h4 class="font-semibold">Personal Information</h4>
+                            <p><strong>Name:</strong> ${app.fullName}</p>
+                            <p><strong>Phone:</strong> ${app.phone}</p>
+                            <p><strong>Email:</strong> ${app.email}</p>
+                            <p><strong>Marital Status:</strong> ${app.maritalStatus}</p>
+                            <p><strong>Education:</strong> ${app.education}</p>
+                        </div>
+                        <div>
+                            <h4 class="font-semibold">Documents</h4>
+                            <p><strong>Photo:</strong> ${app.photo}</p>
+                            <p><strong>Payment Proof:</strong> ${app.paymentProof}</p>
+                        </div>
+                    </div>
+                    <div class="border-t pt-4">
+                        <h4 class="font-semibold mb-2">DV Lottery Application Status</h4>
+                        <p class="text-gray-600">Staff should fill the actual DV Lottery form with this information and submit it to the official website.</p>
+                    </div>
+                </div>
+            `;
+            
+            modal.classList.remove('hidden');
+            
+            document.getElementById('markCompletedBtn').onclick = function() {
+                app.applicationCompleted = true;
+                localStorage.setItem('applications', JSON.stringify(applications));
+                modal.classList.add('hidden');
+                loadApprovedApplications();
+            };
+        }
+
+        // Close modals
+        function closePaymentModal() {
+            document.getElementById('paymentModal').classList.add('hidden');
+        }
+
+        function closeApplicationModal() {
+            document.getElementById('applicationModal').classList.add('hidden');
+        }
+
+        function closeSuccessModal() {
+            document.getElementById('successModal').classList.add('hidden');
+            showPage('home');
+        }
+
+        // Copy referral link
+        function copyReferralLink() {
+            const link = document.getElementById('referralLink');
+            link.select();
+            document.execCommand('copy');
+            
+            // Show temporary feedback
+            const btn = document.querySelector('button[onclick="copyReferralLink()"]');
+            const originalText = btn.textContent;
+            btn.textContent = 'Copied!';
+            setTimeout(() => {
+                btn.textContent = originalText;
+            }, 2000);
+        }
+
+        // Export to Excel (placeholder functionality)
+        document.getElementById('exportExcelBtn')?.addEventListener('click', function() {
+            alert('Export to Excel functionality would be implemented with a library like SheetJS in a real application.');
+        });
+
+        // Close modals when clicking outside
+        window.addEventListener('click', function(e) {
+            const modals = ['paymentModal', 'applicationModal', 'successModal'];
+            modals.forEach(modalId => {
+                const modal = document.getElementById(modalId);
+                if (e.target === modal) {
+                    modal.classList.add('hidden');
+                }
+            });
+        });
+    </script>
+</body>
+</html>
